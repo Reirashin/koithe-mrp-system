@@ -21,6 +21,8 @@ DROP TABLE IF EXISTS NhaCungCap CASCADE;
 DROP TABLE IF EXISTS NguyenVatLieu CASCADE;
 DROP TABLE IF EXISTS ThanhPham CASCADE;
 DROP TABLE IF EXISTS NguoiDung CASCADE;
+DROP SEQUENCE IF EXISTS seq_ncc;
+DROP SEQUENCE IF EXISTS seq_tp;
 DROP SEQUENCE IF EXISTS seq_nvl;
 
 -- ============================================================================
@@ -46,6 +48,9 @@ CREATE TABLE ThanhPham (
     GiaBan  NUMERIC(15, 2) NOT NULL DEFAULT 0 CHECK (GiaBan >= 0)
 );
 
+-- Sequence sinh mã tự động cho Thành phẩm (TP01, TP02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_tp START WITH 1;
+
 -- 3. Bảng Nguyên Vật Liệu (Danh mục nguyên vật liệu lưu kho)
 CREATE TABLE NguyenVatLieu (
     MaNVL       VARCHAR(20)    PRIMARY KEY,
@@ -66,6 +71,9 @@ CREATE TABLE NhaCungCap (
     SDT     VARCHAR(15),
     Email   VARCHAR(100)
 );
+
+-- Sequence sinh mã tự động cho Nhà cung cấp (NCC01, NCC02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_ncc START WITH 1;
 
 -- ============================================================================
 -- NHÓM 2: BẢNG ĐỊNH MỨC CÔNG THỨC (BOM)

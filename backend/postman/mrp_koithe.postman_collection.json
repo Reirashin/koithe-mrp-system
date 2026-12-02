@@ -171,7 +171,7 @@
                 "NVL01"
               ]
             },
-            "description": "NVL01 đang gắn với CongThuc_BOM và CT_PhieuNhapKhoNVL nên sẽ bị PostgreSQL ON DELETE RESTRICT chặn và trả 409 Conflict."
+            "description": "NVL01 đang gắn với CongThuc_BOM và CT_PhieuNhapKhoNVL nên sẽ bị chặn xóa 2 lớp (Service kiểm tra trước + PostgreSQL ON DELETE RESTRICT) và trả 409 Conflict kèm thông báo chi tiết."
           },
           "response": []
         },
@@ -192,6 +192,376 @@
               ]
             },
             "description": "Xóa NVL07 mới tạo chưa phát sinh liên kết ở BOM hoặc chứng từ kho."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Thành phẩm (ThanhPham)",
+      "description": "Phase 3 - Bước 3: CRUD danh mục món nước thành phẩm (/api/thanh-pham)",
+      "item": [
+        {
+          "name": "Lấy danh sách thành phẩm",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "trà",
+                  "description": "Tùy chọn lọc theo mã hoặc tên thành phẩm",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trả về toàn bộ danh sách thành phẩm kèm tồn kho hiện tại (slTon)."
+          },
+          "response": []
+        },
+        {
+          "name": "Tìm kiếm thành phẩm theo từ khóa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham?tuKhoa=hoàng kim",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "hoàng kim"
+                }
+              ]
+            },
+            "description": "Lọc thành phẩm theo mã hoặc tên (không phân biệt hoa-thường)."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết thành phẩm",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham/TP01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham",
+                "TP01"
+              ]
+            },
+            "description": "Lấy chi tiết 1 thành phẩm theo maTP (trả 404 nếu không tồn tại)."
+          },
+          "response": []
+        },
+        {
+          "name": "Tạo mới thành phẩm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenTP\": \"Trà ô long Macchiato\",\n  \"dvt\": \"LY\",\n  \"giaBan\": 48000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham"
+              ]
+            },
+            "description": "Tự động sinh mã từ seq_tp (VD: TP04), chuẩn hóa dvt chữ thường (\"ly\"), slTon mặc định bằng 0. Trả 409 nếu trùng tên, 400 nếu sai validation."
+          },
+          "response": []
+        },
+        {
+          "name": "Cập nhật thành phẩm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenTP\": \"Trà ô long Macchiato đặc biệt\",\n  \"dvt\": \"ly\",\n  \"giaBan\": 50000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham/TP04",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham",
+                "TP04"
+              ]
+            },
+            "description": "Cập nhật tên, dvt, giaBan. Khóa hoàn toàn slTon và maTP."
+          },
+          "response": []
+        },
+        {
+          "name": "Xóa thành phẩm (Test chặn 409 - đang có BOM/LSX)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham/TP01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham",
+                "TP01"
+              ]
+            },
+            "description": "TP01 đang gắn với CongThuc_BOM và CT_LenhSanXuat nên sẽ bị chặn xóa 2 lớp (Service kiểm tra trước + PostgreSQL ON DELETE RESTRICT) và trả 409 Conflict kèm thông báo chi tiết."
+          },
+          "response": []
+        },
+        {
+          "name": "Xóa thành phẩm (Test xóa thành công 200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/thanh-pham/TP04",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "thanh-pham",
+                "TP04"
+              ]
+            },
+            "description": "Xóa TP04 mới tạo chưa phát sinh liên kết ở BOM hoặc chứng từ kho/sản xuất."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Nhà cung cấp (NhaCungCap)",
+      "description": "Phase 3 - Bước 3: CRUD danh mục nhà cung cấp (/api/nha-cung-cap)",
+      "item": [
+        {
+          "name": "Lấy danh sách nhà cung cấp",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "02838",
+                  "description": "Tùy chọn lọc theo mã, tên hoặc số điện thoại NCC",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trả về toàn bộ danh sách nhà cung cấp."
+          },
+          "response": []
+        },
+        {
+          "name": "Tìm kiếm nhà cung cấp theo từ khóa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap?tuKhoa=02838",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "02838"
+                }
+              ]
+            },
+            "description": "Lọc nhà cung cấp theo mã, tên hoặc số điện thoại (không phân biệt hoa-thường)."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết nhà cung cấp",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap/NCC01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap",
+                "NCC01"
+              ]
+            },
+            "description": "Lấy chi tiết 1 nhà cung cấp theo maNCC (trả 404 nếu không tồn tại)."
+          },
+          "response": []
+        },
+        {
+          "name": "Tạo mới nhà cung cấp",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenNCC\": \"Công ty TNHH Nông Sản Đà Lạt\",\n  \"diaChi\": \"Quận Tân Bình, TP.HCM\",\n  \"sdt\": \"0909123456\",\n  \"email\": \"contact@nongsandalat.vn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap"
+              ]
+            },
+            "description": "Tự động sinh mã từ seq_ncc (VD: NCC03). Trả 409 nếu trùng tên, 400 nếu sai validation."
+          },
+          "response": []
+        },
+        {
+          "name": "Cập nhật nhà cung cấp",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenNCC\": \"Công ty TNHH Nông Sản Đà Lạt - Chi nhánh HCM\",\n  \"diaChi\": \"Quận 3, TP.HCM\",\n  \"sdt\": \"02839998877\",\n  \"email\": \"sales@nongsandalat.vn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap/NCC03",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap",
+                "NCC03"
+              ]
+            },
+            "description": "Cập nhật thông tin nhà cung cấp. Khóa hoàn toàn maNCC."
+          },
+          "response": []
+        },
+        {
+          "name": "Xóa nhà cung cấp (Test chặn 409 - đã có PN01)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap/NCC01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap",
+                "NCC01"
+              ]
+            },
+            "description": "NCC01 đã phát sinh PhieuNhapKhoNVL (PN01) nên sẽ bị chặn xóa 2 lớp (Service kiểm tra trước + PostgreSQL ON DELETE RESTRICT) và trả 409 Conflict kèm thông báo chi tiết."
+          },
+          "response": []
+        },
+        {
+          "name": "Xóa nhà cung cấp (Test xóa thành công 200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nha-cung-cap/NCC03",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nha-cung-cap",
+                "NCC03"
+              ]
+            },
+            "description": "Xóa NCC03 mới tạo chưa phát sinh phiếu nhập kho NVL."
           },
           "response": []
         }

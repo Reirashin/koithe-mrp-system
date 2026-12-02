@@ -5,13 +5,18 @@ import com.koithe.mrp.dto.request.TaoNguyenVatLieuRequest;
 import com.koithe.mrp.dto.response.NguyenVatLieuResponse;
 import com.koithe.mrp.entity.NguyenVatLieu;
 import com.koithe.mrp.exception.DuplicateResourceException;
+import com.koithe.mrp.exception.ResourceInUseException;
 import com.koithe.mrp.exception.ResourceNotFoundException;
+import com.koithe.mrp.repository.CongThucBomRepository;
+import com.koithe.mrp.repository.CtPhieuDeNghiXuatNvlRepository;
+import com.koithe.mrp.repository.CtPhieuNhapKhoNvlRepository;
 import com.koithe.mrp.repository.NguyenVatLieuRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -20,6 +25,9 @@ import java.util.Locale;
 public class NguyenVatLieuService {
 
     private final NguyenVatLieuRepository nguyenVatLieuRepo;
+    private final CongThucBomRepository congThucBomRepo;
+    private final CtPhieuNhapKhoNvlRepository ctPhieuNhapKhoNvlRepo;
+    private final CtPhieuDeNghiXuatNvlRepository ctPhieuDeNghiXuatNvlRepo;
 
     @Transactional(readOnly = true)
     public List<NguyenVatLieuResponse> layDanhSach(String tuKhoa) {
@@ -86,8 +94,27 @@ public class NguyenVatLieuService {
     @Transactional
     public void xoa(String maNVL) {
         NguyenVatLieu entity = timTheoMaHoacBaoLoi(maNVL);
+        String maChuanHoa = entity.getMaNVL();
+
+        // Lớp 1 (Service): Kiểm tra trước các bảng đang tham chiếu để trả thông báo nghiệp vụ chi tiết
+        List<String> nguonDangSuDung = new ArrayList<>();
+        if (congThucBomRepo.existsByIdMaNVL(maChuanHoa)) {
+            nguonDangSuDung.add("công thức định mức (BOM)");
+        }
+        if (ctPhieuNhapKhoNvlRepo.existsByIdMaNVL(maChuanHoa)) {
+            nguonDangSuDung.add("phiếu nhập kho NVL");
+        }
+        if (ctPhieuDeNghiXuatNvlRepo.existsByIdMaNVL(maChuanHoa)) {
+            nguonDangSuDung.add("phiếu đề nghị xuất NVL");
+        }
+        if (!nguonDangSuDung.isEmpty()) {
+            throw new ResourceInUseException(
+                    "Không thể xóa nguyên vật liệu '" + entity.getTenNVL()
+                            + "' vì đang được sử dụng trong: " + String.join(", ", nguonDangSuDung) + ".");
+        }
+
         nguyenVatLieuRepo.delete(entity);
-        // Flush ngay để kích hoạt kiểm tra ON DELETE RESTRICT của PostgreSQL (trả 409 qua GlobalExceptionHandler)
+        // Lớp 2 (DB): Flush ngay để kích hoạt kiểm tra ON DELETE RESTRICT của PostgreSQL (trả 409 qua GlobalExceptionHandler)
         nguyenVatLieuRepo.flush();
     }
 

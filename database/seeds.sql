@@ -24,6 +24,8 @@ INSERT INTO ThanhPham (MaTP, TenTP, DVT, SLTon, GiaBan) VALUES
 ('TP02', 'Lục trà Macchiato', 'ly', 15, 42000.00),
 ('TP03', 'Hồng trà Chanh dây', 'ly', 20, 40000.00);
 
+SELECT setval('seq_tp', 3);
+
 -- 3. Nạp danh mục Nguyên vật liệu
 INSERT INTO NguyenVatLieu (MaNVL, TenNVL, DVT, SLTon, DonGiaNhap) VALUES
 ('NVL01', 'Trà đen Ceylon', 'g', 5000.000, 320.00),
@@ -39,6 +41,8 @@ SELECT setval('seq_nvl', 6);
 INSERT INTO NhaCungCap (MaNCC, TenNCC, DiaChi, SDT, Email) VALUES
 ('NCC01', 'Công ty TNHH Nguyên Liệu Trà Đài Loan', 'Quận 7, TP.HCM', '02838112233', 'sales@tradailoan.vn'),
 ('NCC02', 'Công ty Bao Bì Thực Phẩm Xanh', 'Bình Tân, TP.HCM', '02839445566', 'baobi@tp-xanh.vn');
+
+SELECT setval('seq_ncc', 2);
 
 -- 5. Nạp Công thức định mức BOM (Tiêu hao cho 1 ly thành phẩm)
 -- Công thức TP01: Trà sữa Hoàng Kim (15g trà, 35g bột sữa, 50g trân châu, 1 bộ ly)
