@@ -566,6 +566,185 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "4. Công thức BOM (CongThucBom)",
+      "description": "Phase 3 - Bước 4: Quản lý công thức định mức BOM và tính nhu cầu NVL (/api/cong-thuc-bom)",
+      "item": [
+        {
+          "name": "Xem công thức BOM của thành phẩm (TP01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cong-thuc-bom/TP01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cong-thuc-bom",
+                "TP01"
+              ]
+            },
+            "description": "Lấy công thức định mức chuẩn của TP01 (Trà sữa Hoàng Kim) kèm tồn kho hiện tại của từng NVL."
+          },
+          "response": []
+        },
+        {
+          "name": "Tính nháp nhu cầu NVL cho 50 ly (TP01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cong-thuc-bom/TP01/tinh-nhu-cau?soLuong=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cong-thuc-bom",
+                "TP01",
+                "tinh-nhu-cau"
+              ],
+              "query": [
+                {
+                  "key": "soLuong",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "Kiểm chứng kịch bản 50 ly Trà sữa Hoàng Kim: 750g trà, 1750g bột sữa, 2500g trân châu, 50 bộ ly."
+          },
+          "response": []
+        },
+        {
+          "name": "Thiết lập / Cập nhật trọn bộ BOM (TP03)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"danhSachNguyenLieu\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slCanDung\": 15.000\n    },\n    {\n      \"maNVL\": \"NVL04\",\n      \"slCanDung\": 1.000\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cong-thuc-bom/TP03",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cong-thuc-bom",
+                "TP03"
+              ]
+            },
+            "description": "Thiết lập trọn bộ công thức BOM cho TP03 (Hồng trà Chanh dây) trong cùng transaction."
+          },
+          "response": []
+        },
+        {
+          "name": "Thêm 1 nguyên liệu lẻ vào BOM (TP03)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNVL\": \"NVL06\",\n  \"slCanDung\": 60.000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cong-thuc-bom/TP03/nguyen-lieu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cong-thuc-bom",
+                "TP03",
+                "nguyen-lieu"
+              ]
+            },
+            "description": "Thêm NVL06 vào công thức của TP03 (trả 409 nếu cặp TP03-NVL06 đã tồn tại)."
+          },
+          "response": []
+        },
+        {
+          "name": "Gỡ 1 nguyên liệu khỏi BOM (TP03)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cong-thuc-bom/TP03/nguyen-lieu/NVL06",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cong-thuc-bom",
+                "TP03",
+                "nguyen-lieu",
+                "NVL06"
+              ]
+            },
+            "description": "Xóa dòng nguyên liệu NVL06 khỏi công thức của TP03."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi validation (slCanDung <= 0 -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNVL\": \"NVL02\",\n  \"slCanDung\": -5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cong-thuc-bom/TP03/nguyen-lieu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cong-thuc-bom",
+                "TP03",
+                "nguyen-lieu"
+              ]
+            },
+            "description": "Kiểm tra hệ thống chặn slCanDung âm và trả về 400 Bad Request."
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
