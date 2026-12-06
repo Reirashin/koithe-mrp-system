@@ -745,6 +745,852 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "5. Người dùng - Tra cứu nhân sự (NguoiDung)",
+      "description": "Phase 4 - Bước 1: API phụ trợ tra cứu nhân sự phục vụ giao lệnh sản xuất và xử lý chứng từ (/api/nguoi-dung)",
+      "item": [
+        {
+          "name": "Lấy danh sách tất cả người dùng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung"
+              ],
+              "query": [
+                {
+                  "key": "vaiTro",
+                  "value": "NhanVien",
+                  "description": "Tùy chọn lọc theo vai trò (Admin, QuanLy, NhanVien)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trả về danh sách nhân sự (ẩn hoàn toàn matKhauHash)."
+          },
+          "response": []
+        },
+        {
+          "name": "Lấy danh sách nhân viên pha chế (vaiTro=NhanVien)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung?vaiTro=NhanVien",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung"
+              ],
+              "query": [
+                {
+                  "key": "vaiTro",
+                  "value": "NhanVien"
+                }
+              ]
+            },
+            "description": "Đổ dữ liệu dropdown nhân viên phụ trách cho màn hình Tạo lệnh sản xuất (UC 2)."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết người dùng (ND03)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung/ND03",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung",
+                "ND03"
+              ]
+            },
+            "description": "Lấy thông tin chi tiết 1 người dùng theo maND (trả 404 nếu không tồn tại)."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi vai trò không hợp lệ (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung?vaiTro=KhachHang",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung"
+              ],
+              "query": [
+                {
+                  "key": "vaiTro",
+                  "value": "KhachHang"
+                }
+              ]
+            },
+            "description": "Kiểm tra BusinessRuleException trả về 400 Bad Request khi lọc vai trò không hợp lệ."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Phiếu nhập kho NVL (PhieuNhapKhoNVL)",
+      "description": "Phase 4 - Bước 2 (UC 1): Nhập kho nguyên vật liệu và tự động cộng tồn kho (/api/phieu-nhap-kho-nvl)",
+      "item": [
+        {
+          "name": "Lấy danh sách phiếu nhập kho NVL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-nhap-kho-nvl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-nhap-kho-nvl"
+              ]
+            },
+            "description": "Trả về toàn bộ phiếu nhập kho NVL theo thứ tự mới nhất trước."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết phiếu nhập kho (PN01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-nhap-kho-nvl/PN01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-nhap-kho-nvl",
+                "PN01"
+              ]
+            },
+            "description": "Xem thông tin phiếu nhập kho PN01 cùng chi tiết từng NVL đã nhập."
+          },
+          "response": []
+        },
+        {
+          "name": "Lập phiếu nhập kho NVL mới (Tăng slTon + Cập nhật donGiaNhap)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNCC\": \"NCC01\",\n  \"maNguoiLap\": \"ND02\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slNhap\": 2000.000,\n      \"donGiaNhap\": 330.00\n    },\n    {\n      \"maNVL\": \"NVL03\",\n      \"slNhap\": 3000.000,\n      \"donGiaNhap\": 100.00\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-nhap-kho-nvl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-nhap-kho-nvl"
+              ]
+            },
+            "description": "Quản lý Huy (ND02) nhập hàng từ NCC01. Backend tự tính tongTien = 960000.00, cộng slTon và cập nhật donGiaNhap mới nhất."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi phân quyền: Nhân viên lập phiếu nhập (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNCC\": \"NCC01\",\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slNhap\": 500.000,\n      \"donGiaNhap\": 320.00\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-nhap-kho-nvl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-nhap-kho-nvl"
+              ]
+            },
+            "description": "Kiểm tra chặn vai trò NhanVien (ND03) không được lập phiếu nhập kho NVL (trả 403 Forbidden)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Lệnh sản xuất (LenhSanXuat)",
+      "description": "Phase 4 - Bước 2 (UC 2 & đầu UC 3): Khởi tạo, tra cứu lệnh sản xuất và tính nhu cầu NVL (/api/lenh-san-xuat)",
+      "item": [
+        {
+          "name": "Lấy danh sách lệnh sản xuất",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat"
+              ],
+              "query": [
+                {
+                  "key": "trangThai",
+                  "value": "ChoTiepNhan",
+                  "disabled": true
+                },
+                {
+                  "key": "maNguoiPhuTrach",
+                  "value": "ND03",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trả về danh sách lệnh sản xuất, hỗ trợ lọc theo trạng thái và mã nhân viên phụ trách."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết lệnh sản xuất (LSX01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat/LSX01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat",
+                "LSX01"
+              ]
+            },
+            "description": "Xem chi tiết lệnh sản xuất LSX01 (đơn tiệc 50 ly Trà sữa Hoàng Kim giao cho Phát)."
+          },
+          "response": []
+        },
+        {
+          "name": "Tính nhu cầu NVL của lệnh sản xuất (LSX01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat/LSX01/nhu-cau-nvl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat",
+                "LSX01",
+                "nhu-cau-nvl"
+              ]
+            },
+            "description": "Tính tổng nhu cầu NVL cho LSX01 (50 ly) và đối chiếu tồn kho lưu trữ hiện tại."
+          },
+          "response": []
+        },
+        {
+          "name": "Tạo lệnh sản xuất mới (Giao cho ND03)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiLap\": \"ND02\",\n  \"maNguoiPhuTrach\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slCanSX\": 20\n    },\n    {\n      \"maTP\": \"TP02\",\n      \"slCanSX\": 15\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat"
+              ]
+            },
+            "description": "Quản lý Huy (ND02) tạo lệnh sản xuất mới giao cho Phát (ND03), trạng thái ban đầu ChoTiepNhan."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi tạo lệnh cho món chưa có BOM (TP03 -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiLap\": \"ND02\",\n  \"maNguoiPhuTrach\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP03\",\n      \"slCanSX\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat"
+              ]
+            },
+            "description": "Nếu TP03 chưa được thiết lập công thức BOM, hệ thống chặn tạo lệnh ngay với 400 Bad Request."
+          },
+          "response": []
+        },
+        {
+          "name": "Bắt đầu sản xuất trực tiếp - Nhánh đủ NVL tại quầy (LSX01)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiThucHien\": \"ND03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat/LSX01/bat-dau",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat",
+                "LSX01",
+                "bat-dau"
+              ]
+            },
+            "description": "Nhân viên phụ trách ND03 tiếp nhận và bắt đầu pha chế ngay (không xin xuất kho lưu trữ), chuyển ChoTiepNhan -> DangSanXuat."
+          },
+          "response": []
+        },
+        {
+          "name": "Xác nhận hoàn thành sản xuất - UC 5 (LSX01)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiThucHien\": \"ND03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat/LSX01/hoan-thanh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat",
+                "LSX01",
+                "hoan-thanh"
+              ]
+            },
+            "description": "Phát (ND03) xác nhận pha chế xong 50 ly Trà sữa Hoàng Kim: gán NgayHT, chuyển DaHoanThanh và cộng +50 vào slTon của TP01."
+          },
+          "response": []
+        },
+        {
+          "name": "Hủy lệnh sản xuất (LSX02)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiHuy\": \"ND02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/lenh-san-xuat/LSX02/huy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lenh-san-xuat",
+                "LSX02",
+                "huy"
+              ]
+            },
+            "description": "Quản lý Huy (ND02) hủy lệnh LSX02 khi còn ở ChoTiepNhan."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Phiếu đề nghị xuất NVL (PhieuDeNghiXuatNVL)",
+      "description": "Phase 4 - Bước 3 (UC 3 & UC 4): Đề nghị và phê duyệt xuất kho nguyên vật liệu (/api/phieu-de-nghi-xuat-nvl)",
+      "item": [
+        {
+          "name": "Lấy danh sách phiếu đề nghị xuất NVL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-nvl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-nvl"
+              ],
+              "query": [
+                {
+                  "key": "trangThai",
+                  "value": "ChoDuyet",
+                  "disabled": true
+                },
+                {
+                  "key": "maLSX",
+                  "value": "LSX01",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trả về danh sách phiếu đề nghị xuất NVL; hỗ trợ lọc theo trạng thái và mã lệnh sản xuất."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết phiếu đề nghị xuất NVL (PDN_NVL01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-nvl/PDN_NVL01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-nvl",
+                "PDN_NVL01"
+              ]
+            },
+            "description": "Xem chi tiết phiếu đề nghị xuất NVL kèm tồn kho lưu trữ hiện tại để Quản lý đối chiếu trước khi duyệt."
+          },
+          "response": []
+        },
+        {
+          "name": "Lập phiếu đề nghị xuất NVL cho 50 ly (LSX01)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maLSX\": \"LSX01\",\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slXuat\": 750.000\n    },\n    {\n      \"maNVL\": \"NVL02\",\n      \"slXuat\": 1750.000\n    },\n    {\n      \"maNVL\": \"NVL03\",\n      \"slXuat\": 2500.000\n    },\n    {\n      \"maNVL\": \"NVL04\",\n      \"slXuat\": 50.000\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-nvl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-nvl"
+              ]
+            },
+            "description": "Phát (ND03) lập phiếu đề nghị xuất kho NVL cho đơn tiệc 50 ly Trà sữa Hoàng Kim (LSX01). Trạng thái ChoDuyet, chưa trừ kho."
+          },
+          "response": []
+        },
+        {
+          "name": "Phê duyệt phiếu xuất NVL (Trừ tồn kho NVL + LSX -> DangSanXuat)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiDuyet\": \"ND02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-nvl/PDN_NVL01/duyet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-nvl",
+                "PDN_NVL01",
+                "duyet"
+              ]
+            },
+            "description": "Quản lý Huy (ND02) duyệt xuất NVL: trừ slTon của NVL01..NVL04 và tự động chuyển LSX01 sang DangSanXuat."
+          },
+          "response": []
+        },
+        {
+          "name": "Từ chối phiếu xuất NVL (Kèm lý do từ chối)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiDuyet\": \"ND02\",\n  \"lyDoTuChoi\": \"Số lượng đề nghị vượt quá định mức BOM cho 50 ly\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-nvl/PDN_NVL01/tu-choi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-nvl",
+                "PDN_NVL01",
+                "tu-choi"
+              ]
+            },
+            "description": "Quản lý từ chối phiếu đề nghị kèm lý do; tồn kho NVL và trạng thái lệnh sản xuất giữ nguyên."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi duyệt lại phiếu đã xử lý (409 Conflict)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiDuyet\": \"ND02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-nvl/PDN_NVL01/duyet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-nvl",
+                "PDN_NVL01",
+                "duyet"
+              ]
+            },
+            "description": "Kiểm tra chặn duyệt lặp phiếu đã DaDuyet hoặc TuChoi (trả 409 Conflict)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "9. Phiếu đề nghị xuất Thành phẩm (PhieuDeNghiXuatTP)",
+      "description": "Phase 4 - Bước 4 (UC 6 & UC 7): Đề nghị và phê duyệt xuất kho thành phẩm (/api/phieu-de-nghi-xuat-tp)",
+      "item": [
+        {
+          "name": "Lấy danh sách phiếu đề nghị xuất TP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-tp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-tp"
+              ],
+              "query": [
+                {
+                  "key": "trangThai",
+                  "value": "ChoDuyet",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trả về danh sách phiếu đề nghị xuất thành phẩm; hỗ trợ lọc theo trạng thái."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem chi tiết phiếu đề nghị xuất TP (PDN_TP01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-tp/PDN_TP01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-tp",
+                "PDN_TP01"
+              ]
+            },
+            "description": "Xem chi tiết phiếu đề nghị xuất TP kèm tồn kho khả dụng hiện tại để Quản lý đối chiếu."
+          },
+          "response": []
+        },
+        {
+          "name": "Lập phiếu đề nghị xuất 50 ly TP01 (UC 6)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slXuat\": 50\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-tp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-tp"
+              ]
+            },
+            "description": "Phát (ND03) lập phiếu đề nghị xuất 50 ly Trà sữa Hoàng Kim bàn giao đơn tiệc. Trạng thái ChoDuyet, chưa trừ tồn kho."
+          },
+          "response": []
+        },
+        {
+          "name": "Phê duyệt phiếu xuất TP (UC 7 - Trừ tồn kho TP)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiDuyet\": \"ND02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-tp/PDN_TP01/duyet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-tp",
+                "PDN_TP01",
+                "duyet"
+              ]
+            },
+            "description": "Quản lý Huy (ND02) duyệt xuất TP: kiểm tra lại slTon >= 50 và trừ 50 ly khỏi tồn kho TP01."
+          },
+          "response": []
+        },
+        {
+          "name": "Từ chối phiếu xuất TP (Kèm lý do từ chối)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiDuyet\": \"ND02\",\n  \"lyDoTuChoi\": \"Khách dời giờ nhận đơn tiệc sang ca chiều\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-tp/PDN_TP01/tu-choi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-tp",
+                "PDN_TP01",
+                "tu-choi"
+              ]
+            },
+            "description": "Quản lý từ chối phiếu đề nghị xuất TP kèm lý do; tồn kho thành phẩm giữ nguyên."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi lập đề nghị xuất vượt tồn kho TP (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slXuat\": 9999\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phieu-de-nghi-xuat-tp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "phieu-de-nghi-xuat-tp"
+              ]
+            },
+            "description": "Kiểm tra chặn lập phiếu xuất vượt tồn kho khả dụng (trả 400 Bad Request)."
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
