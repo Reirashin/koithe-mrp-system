@@ -25,6 +25,9 @@ public class PhieuDeNghiXuatTP {
     @Column(name = "trangthai", length = 30, nullable = false)
     private String trangThai;
 
+    @Column(name = "lydotuchoi", length = 255)
+    private String lyDoTuChoi;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "manguoilap", nullable = false)
     private NguoiDung nguoiLap;

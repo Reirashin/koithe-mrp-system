@@ -44,7 +44,13 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.CONFLICT, ex.getMessage(), null);
     }
 
-    // 4. Lỗi Validation dữ liệu đầu vào từ @Valid trên RequestBody DTO (400 Bad Request)
+    // 4. Lỗi vi phạm quy tắc nghiệp vụ kho & sản xuất (400 / 403 / 409)
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity<ApiResponse<Object>> handleBusinessRule(BusinessRuleException ex) {
+        return buildError(ex.getStatus(), ex.getMessage(), null);
+    }
+
+    // 5. Lỗi Validation dữ liệu đầu vào từ @Valid trên RequestBody DTO (400 Bad Request)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Object>> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> chiTietLoi = new LinkedHashMap<>();
@@ -61,7 +67,7 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.BAD_REQUEST, "Dữ liệu đầu vào không hợp lệ", chiTietLoi);
     }
 
-    // 5. Lỗi Validation trực tiếp trên @RequestParam / @PathVariable (400 Bad Request)
+    // 6. Lỗi Validation trực tiếp trên @RequestParam / @PathVariable (400 Bad Request)
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<ApiResponse<Object>> handleMethodValidation(HandlerMethodValidationException ex) {
         Map<String, String> chiTietLoi = new LinkedHashMap<>();
@@ -76,48 +82,48 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.BAD_REQUEST, "Tham số đầu vào không hợp lệ", chiTietLoi);
     }
 
-    // 6. Lỗi tham số nghiệp vụ không hợp lệ (400 Bad Request)
+    // 7. Lỗi tham số nghiệp vụ không hợp lệ (400 Bad Request)
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiResponse<Object>> handleIllegalArgument(IllegalArgumentException ex) {
         return buildError(HttpStatus.BAD_REQUEST, ex.getMessage(), null);
     }
 
-    // 7. Lỗi gọi sai đường dẫn API không tồn tại (404 Not Found)
+    // 8. Lỗi gọi sai đường dẫn API không tồn tại (404 Not Found)
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiResponse<Object>> handleNoResourceFound(NoResourceFoundException ex) {
         return buildError(HttpStatus.NOT_FOUND,
                 "Đường dẫn API không tồn tại: " + ex.getResourcePath(), null);
     }
 
-    // 8. Lỗi gọi sai HTTP Method (405 Method Not Allowed)
+    // 9. Lỗi gọi sai HTTP Method (405 Method Not Allowed)
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ApiResponse<Object>> handleMethodNotSupported(HttpRequestMethodNotSupportedException ex) {
         return buildError(HttpStatus.METHOD_NOT_ALLOWED,
                 "Phương thức HTTP " + ex.getMethod() + " không được hỗ trợ cho đường dẫn này", null);
     }
 
-    // 9. Lỗi gửi JSON sai cú pháp hoặc sai kiểu dữ liệu (400 Bad Request)
+    // 10. Lỗi gửi JSON sai cú pháp hoặc sai kiểu dữ liệu (400 Bad Request)
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiResponse<Object>> handleUnreadableMessage(HttpMessageNotReadableException ex) {
         return buildError(HttpStatus.BAD_REQUEST,
                 "Dữ liệu JSON gửi lên không hợp lệ hoặc sai kiểu dữ liệu", null);
     }
 
-    // 10. Lỗi truyền sai kiểu dữ liệu trên URL param / path variable (400 Bad Request)
+    // 11. Lỗi truyền sai kiểu dữ liệu trên URL param / path variable (400 Bad Request)
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Object>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         return buildError(HttpStatus.BAD_REQUEST,
                 "Tham số '" + ex.getName() + "' có giá trị không đúng định dạng", null);
     }
 
-    // 11. Lỗi thiếu query param bắt buộc (400 Bad Request)
+    // 12. Lỗi thiếu query param bắt buộc (400 Bad Request)
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<ApiResponse<Object>> handleMissingParam(MissingServletRequestParameterException ex) {
         return buildError(HttpStatus.BAD_REQUEST,
                 "Thiếu tham số bắt buộc: " + ex.getParameterName(), null);
     }
 
-    // 12. Lỗi vi phạm ràng buộc khóa ngoại / CHECK / UNIQUE từ PostgreSQL (409 Conflict)
+    // 13. Lỗi vi phạm ràng buộc khóa ngoại / CHECK / UNIQUE từ PostgreSQL (409 Conflict)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse<Object>> handleDataIntegrity(DataIntegrityViolationException ex) {
         log.warn("Vi phạm ràng buộc dữ liệu PostgreSQL: {}", ex.getMostSpecificCause().getMessage());
@@ -126,7 +132,7 @@ public class GlobalExceptionHandler {
                 null);
     }
 
-    // 13. Các lỗi hệ thống chưa xác định khác (500 Internal Server Error)
+    // 14. Các lỗi hệ thống chưa xác định khác (500 Internal Server Error)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleGeneralException(Exception ex) {
         log.error("Lỗi hệ thống không xác định: ", ex);

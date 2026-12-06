@@ -21,6 +21,10 @@ DROP TABLE IF EXISTS NhaCungCap CASCADE;
 DROP TABLE IF EXISTS NguyenVatLieu CASCADE;
 DROP TABLE IF EXISTS ThanhPham CASCADE;
 DROP TABLE IF EXISTS NguoiDung CASCADE;
+DROP SEQUENCE IF EXISTS seq_pdn_tp;
+DROP SEQUENCE IF EXISTS seq_pdn_nvl;
+DROP SEQUENCE IF EXISTS seq_lsx;
+DROP SEQUENCE IF EXISTS seq_pn;
 DROP SEQUENCE IF EXISTS seq_ncc;
 DROP SEQUENCE IF EXISTS seq_tp;
 DROP SEQUENCE IF EXISTS seq_nvl;
@@ -108,6 +112,9 @@ CREATE TABLE PhieuNhapKhoNVL (
         FOREIGN KEY (MaNguoiLap) REFERENCES NguoiDung(MaND) ON DELETE RESTRICT
 );
 
+-- Sequence sinh mã tự động cho Phiếu nhập kho NVL (PN01, PN02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_pn START WITH 1;
+
 -- 7. Bảng Chi Tiết Phiếu Nhập Kho NVL (Detail)
 CREATE TABLE CT_PhieuNhapKhoNVL (
     MaPN        VARCHAR(20)    NOT NULL,
@@ -140,6 +147,9 @@ CREATE TABLE LenhSanXuat (
         FOREIGN KEY (MaNguoiPhuTrach) REFERENCES NguoiDung(MaND) ON DELETE RESTRICT
 );
 
+-- Sequence sinh mã tự động cho Lệnh sản xuất (LSX01, LSX02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_lsx START WITH 1;
+
 -- 9. Bảng Chi Tiết Lệnh Sản Xuất (Detail)
 CREATE TABLE CT_LenhSanXuat (
     MaLSX    VARCHAR(20) NOT NULL,
@@ -154,14 +164,17 @@ CREATE TABLE CT_LenhSanXuat (
 
 -- 10. Bảng Phiếu Đề Nghị Xuất NVL (Header)
 CREATE TABLE PhieuDeNghiXuatNVL (
-    MaPDN_NVL     VARCHAR(20) PRIMARY KEY,
-    NgayLap       TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    NgayDuyet     TIMESTAMP   NULL,
-    TrangThai     VARCHAR(30) NOT NULL DEFAULT 'ChoDuyet'
+    MaPDN_NVL     VARCHAR(20)  PRIMARY KEY,
+    NgayLap       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    NgayDuyet     TIMESTAMP    NULL,
+    TrangThai     VARCHAR(30)  NOT NULL DEFAULT 'ChoDuyet'
                   CHECK (TrangThai IN ('ChoDuyet', 'DaDuyet', 'TuChoi')),
-    MaLSX         VARCHAR(20) NOT NULL,
-    MaNguoiLap    VARCHAR(20) NOT NULL,
-    MaNguoiDuyet  VARCHAR(20) NULL,
+    LyDoTuChoi    VARCHAR(255) NULL,
+    MaLSX         VARCHAR(20)  NOT NULL,
+    MaNguoiLap    VARCHAR(20)  NOT NULL,
+    MaNguoiDuyet  VARCHAR(20)  NULL,
+    CONSTRAINT chk_pdnnvl_lydotuchoi
+        CHECK (TrangThai <> 'TuChoi' OR (LyDoTuChoi IS NOT NULL AND LENGTH(TRIM(LyDoTuChoi)) > 0)),
     CONSTRAINT fk_pdnnvl_lenhsanxuat
         FOREIGN KEY (MaLSX) REFERENCES LenhSanXuat(MaLSX) ON DELETE RESTRICT,
     CONSTRAINT fk_pdnnvl_nguoilap
@@ -169,6 +182,9 @@ CREATE TABLE PhieuDeNghiXuatNVL (
     CONSTRAINT fk_pdnnvl_nguoiduyet
         FOREIGN KEY (MaNguoiDuyet) REFERENCES NguoiDung(MaND) ON DELETE RESTRICT
 );
+
+-- Sequence sinh mã tự động cho Phiếu đề nghị xuất NVL (PDN_NVL01, PDN_NVL02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_pdn_nvl START WITH 1;
 
 -- 11. Bảng Chi Tiết Phiếu Đề Nghị Xuất NVL (Detail)
 CREATE TABLE CT_PhieuDeNghiXuatNVL (
@@ -184,18 +200,24 @@ CREATE TABLE CT_PhieuDeNghiXuatNVL (
 
 -- 12. Bảng Phiếu Đề Nghị Xuất Thành Phẩm (Header)
 CREATE TABLE PhieuDeNghiXuatTP (
-    MaPDN_TP      VARCHAR(20) PRIMARY KEY,
-    NgayLap       TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    NgayDuyet     TIMESTAMP   NULL,
-    TrangThai     VARCHAR(30) NOT NULL DEFAULT 'ChoDuyet'
+    MaPDN_TP      VARCHAR(20)  PRIMARY KEY,
+    NgayLap       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    NgayDuyet     TIMESTAMP    NULL,
+    TrangThai     VARCHAR(30)  NOT NULL DEFAULT 'ChoDuyet'
                   CHECK (TrangThai IN ('ChoDuyet', 'DaDuyet', 'TuChoi')),
-    MaNguoiLap    VARCHAR(20) NOT NULL,
-    MaNguoiDuyet  VARCHAR(20) NULL,
+    LyDoTuChoi    VARCHAR(255) NULL,
+    MaNguoiLap    VARCHAR(20)  NOT NULL,
+    MaNguoiDuyet  VARCHAR(20)  NULL,
+    CONSTRAINT chk_pdntp_lydotuchoi
+        CHECK (TrangThai <> 'TuChoi' OR (LyDoTuChoi IS NOT NULL AND LENGTH(TRIM(LyDoTuChoi)) > 0)),
     CONSTRAINT fk_pdntp_nguoilap
         FOREIGN KEY (MaNguoiLap) REFERENCES NguoiDung(MaND) ON DELETE RESTRICT,
     CONSTRAINT fk_pdntp_nguoiduyet
         FOREIGN KEY (MaNguoiDuyet) REFERENCES NguoiDung(MaND) ON DELETE RESTRICT
 );
+
+-- Sequence sinh mã tự động cho Phiếu đề nghị xuất TP (PDN_TP01, PDN_TP02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_pdn_tp START WITH 1;
 
 -- 13. Bảng Chi Tiết Phiếu Đề Nghị Xuất Thành Phẩm (Detail)
 CREATE TABLE CT_PhieuDeNghiXuatTP (

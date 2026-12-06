@@ -64,12 +64,18 @@ INSERT INTO CT_PhieuNhapKhoNVL (MaPN, MaNVL, SLNhap, DonGiaNhap) VALUES
 ('PN01', 'NVL01', 5000.000, 320.00),
 ('PN01', 'NVL02', 10000.000, 180.00);
 
+SELECT setval('seq_pn', 1);
+
 -- 7. Nạp 1 Lệnh sản xuất mẫu: Đơn tiệc 50 ly Trà sữa Hoàng Kim giao cho Phát
 INSERT INTO LenhSanXuat (MaLSX, NgayLap, NgayHT, TrangThai, MaNguoiLap, MaNguoiPhuTrach) VALUES
 ('LSX01', '2026-11-20 09:00:00', NULL, 'ChoTiepNhan', 'ND02', 'ND03');
 
 INSERT INTO CT_LenhSanXuat (MaLSX, MaTP, SLCanSX) VALUES
 ('LSX01', 'TP01', 50);
+
+SELECT setval('seq_lsx', 1);
+SELECT setval('seq_pdn_nvl', 1, false);
+SELECT setval('seq_pdn_tp', 1, false);
 
 --Test 1
 --SELECT 
