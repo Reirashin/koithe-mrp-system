@@ -1591,6 +1591,272 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "10. Báo cáo thống kê (BaoCao)",
+      "description": "Phase 5: Báo cáo Xuất-Nhập-Tồn NVL, Sản xuất-Xuất-Tồn TP và Thống kê lưu kho định kỳ (/api/bao-cao)",
+      "item": [
+        {
+          "name": "Báo cáo Xuất - Nhập - Tồn NVL (Tháng 12/2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/xuat-nhap-ton-nvl?loaiKy=THANG&nam=2026&thang=12",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "xuat-nhap-ton-nvl"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "THANG"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                },
+                {
+                  "key": "thang",
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "Xem chi tiết tồn đầu kỳ, nhập, xuất và tồn cuối kỳ từng nguyên vật liệu trong Tháng 12/2026."
+          },
+          "response": []
+        },
+        {
+          "name": "Báo cáo Xuất - Nhập - Tồn NVL (Quý 4/2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/xuat-nhap-ton-nvl?loaiKy=QUY&nam=2026&quy=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "xuat-nhap-ton-nvl"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "QUY"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                },
+                {
+                  "key": "quy",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "Xem báo cáo Xuất - Nhập - Tồn NVL trong Quý 4/2026 (bao gồm cả dữ liệu PN01 tháng 11 và dữ liệu tháng 12)."
+          },
+          "response": []
+        },
+        {
+          "name": "Báo cáo Sản xuất - Xuất - Tồn Thành phẩm (Tháng 12/2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/san-xuat-xuat-ton-tp?loaiKy=THANG&nam=2026&thang=12",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "san-xuat-xuat-ton-tp"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "THANG"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                },
+                {
+                  "key": "thang",
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "Xem sản lượng sản xuất hoàn thành (NgayHT), lượng xuất bán đã duyệt (NgayDuyet) và doanh thu ước tính từng thành phẩm trong Tháng 12/2026."
+          },
+          "response": []
+        },
+        {
+          "name": "Báo cáo Sản xuất - Xuất - Tồn Thành phẩm (Năm 2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/san-xuat-xuat-ton-tp?loaiKy=NAM&nam=2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "san-xuat-xuat-ton-tp"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "NAM"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                }
+              ]
+            },
+            "description": "Xem báo cáo Sản xuất - Xuất - Tồn Thành phẩm cho cả năm 2026."
+          },
+          "response": []
+        },
+        {
+          "name": "Thống kê lưu kho định kỳ (12 Tháng năm 2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/luu-kho-dinh-ky?loaiKy=THANG&nam=2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "luu-kho-dinh-ky"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "THANG"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                }
+              ]
+            },
+            "description": "Trả về tổng quan lưu kho hiện tại và chuỗi thống kê 12 tháng của năm 2026."
+          },
+          "response": []
+        },
+        {
+          "name": "Thống kê lưu kho định kỳ (4 Quý năm 2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/luu-kho-dinh-ky?loaiKy=QUY&nam=2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "luu-kho-dinh-ky"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "QUY"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                }
+              ]
+            },
+            "description": "Trả về tổng quan lưu kho hiện tại và chuỗi thống kê 4 quý của năm 2026."
+          },
+          "response": []
+        },
+        {
+          "name": "Thống kê lưu kho định kỳ (Theo Năm 2024 - 2026)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/luu-kho-dinh-ky?loaiKy=NAM&tuNam=2024&denNam=2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "luu-kho-dinh-ky"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "NAM"
+                },
+                {
+                  "key": "tuNam",
+                  "value": "2024"
+                },
+                {
+                  "key": "denNam",
+                  "value": "2026"
+                }
+              ]
+            },
+            "description": "Trả về tổng quan lưu kho hiện tại và chuỗi thống kê qua các năm 2024, 2025, 2026."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi tham số kỳ không hợp lệ (thang=13 -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bao-cao/xuat-nhap-ton-nvl?loaiKy=THANG&nam=2026&thang=13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bao-cao",
+                "xuat-nhap-ton-nvl"
+              ],
+              "query": [
+                {
+                  "key": "loaiKy",
+                  "value": "THANG"
+                },
+                {
+                  "key": "nam",
+                  "value": "2026"
+                },
+                {
+                  "key": "thang",
+                  "value": "13"
+                }
+              ]
+            },
+            "description": "Kiểm tra KhoangThoiGianBaoCao chặn tham số thang ngoài khoảng 1..12 (trả 400 Bad Request)."
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
