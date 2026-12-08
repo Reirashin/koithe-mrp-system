@@ -19,9 +19,8 @@ import java.util.List;
 @Schema(description = "Dữ liệu tạo mới lệnh sản xuất (UC 2)")
 public class TaoLenhSanXuatRequest {
 
-    @NotBlank(message = "Mã người lập lệnh không được để trống")
     @Size(max = 20, message = "Mã người lập không được vượt quá 20 ký tự")
-    @Schema(description = "Mã quản lý lập lệnh (vai trò QuanLy hoặc Admin)", example = "ND02")
+    @Schema(description = "Mã quản lý lập lệnh (tự động lấy từ JWT khi bật bảo mật; bắt buộc khi tắt bảo mật)", example = "ND02")
     private String maNguoiLap;
 
     @NotBlank(message = "Mã nhân viên phụ trách không được để trống")

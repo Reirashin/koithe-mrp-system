@@ -26,6 +26,7 @@ import com.koithe.mrp.repository.CtLenhSanXuatRepository;
 import com.koithe.mrp.repository.LenhSanXuatRepository;
 import com.koithe.mrp.repository.PhieuDeNghiXuatNvlRepository;
 import com.koithe.mrp.repository.ThanhPhamRepository;
+import com.koithe.mrp.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -53,6 +54,7 @@ public class LenhSanXuatService {
     private final CongThucBomRepository congThucBomRepo;
     private final PhieuDeNghiXuatNvlRepository phieuDeNghiXuatNvlRepo;
     private final NguoiDungService nguoiDungService;
+    private final SecurityUtils securityUtils;
 
     @Transactional(readOnly = true)
     public List<LenhSanXuatResponse> layDanhSach(String trangThai, String maNguoiPhuTrach) {
@@ -174,7 +176,8 @@ public class LenhSanXuatService {
 
     @Transactional
     public LenhSanXuatResponse taoLenh(TaoLenhSanXuatRequest request) {
-        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiLap());
+        String maNguoiLap = securityUtils.xacDinhMaNguoiThucHien(request.getMaNguoiLap(), "maNguoiLap");
+        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiLap);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiLap, "tạo lệnh sản xuất");
 
         NguoiDung nguoiPhuTrach = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiPhuTrach());
@@ -259,7 +262,9 @@ public class LenhSanXuatService {
                             + "', chỉ lệnh ở trạng thái ChoTiepNhan mới có thể bắt đầu sản xuất.");
         }
 
-        NguoiDung nguoiThucHien = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiThucHien());
+        String maGuiTrongBody = request != null ? request.getMaNguoiThucHien() : null;
+        String maNguoiThucHien = securityUtils.xacDinhMaNguoiThucHien(maGuiTrongBody, "maNguoiThucHien");
+        NguoiDung nguoiThucHien = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiThucHien);
         if (!lsx.getNguoiPhuTrach().getMaND().equals(nguoiThucHien.getMaND())) {
             throw new BusinessRuleException(HttpStatus.FORBIDDEN,
                     "Chỉ nhân viên phụ trách '" + lsx.getNguoiPhuTrach().getHoTen()
@@ -290,7 +295,9 @@ public class LenhSanXuatService {
                             + "', chỉ lệnh đang sản xuất (DangSanXuat) mới có thể xác nhận hoàn thành.");
         }
 
-        NguoiDung nguoiThucHien = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiThucHien());
+        String maGuiTrongBody = request != null ? request.getMaNguoiThucHien() : null;
+        String maNguoiThucHien = securityUtils.xacDinhMaNguoiThucHien(maGuiTrongBody, "maNguoiThucHien");
+        NguoiDung nguoiThucHien = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiThucHien);
         if (!lsx.getNguoiPhuTrach().getMaND().equals(nguoiThucHien.getMaND())) {
             throw new BusinessRuleException(HttpStatus.FORBIDDEN,
                     "Chỉ nhân viên phụ trách '" + lsx.getNguoiPhuTrach().getHoTen()
@@ -339,7 +346,9 @@ public class LenhSanXuatService {
                             + "', chỉ lệnh chưa thực hiện (ChoTiepNhan) mới được phép hủy.");
         }
 
-        NguoiDung nguoiHuy = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiHuy());
+        String maGuiTrongBody = request != null ? request.getMaNguoiHuy() : null;
+        String maNguoiHuy = securityUtils.xacDinhMaNguoiThucHien(maGuiTrongBody, "maNguoiHuy");
+        NguoiDung nguoiHuy = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiHuy);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiHuy, "hủy lệnh sản xuất");
 
         if (phieuDeNghiXuatNvlRepo.existsByLenhSanXuatMaLSXAndTrangThai(

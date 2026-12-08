@@ -4,14 +4,285 @@
     "description": "Bộ API hệ thống Quản lý Kho & Sản xuất (MRP) - Chi nhánh KOI Thé. Được cập nhật đồng bộ theo từng bước triển khai.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     {
       "key": "baseUrl",
       "value": "http://localhost:8081",
       "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
+    {
+      "name": "0. Xác thực & Bảo mật (Auth)",
+      "description": "Phase 6: Đăng nhập JWT (tự động lưu {{accessToken}} vào Collection Variable), lấy thông tin người dùng hiện tại và đổi mật khẩu cá nhân (/api/auth).",
+      "item": [
+        {
+          "name": "Đăng nhập Admin (admin / 123456) [Auto-save Token]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.accessToken) {",
+                  "        pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"admin\",\n  \"matKhau\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Đăng nhập bằng tài khoản Admin (ND01). Test script tự động lưu JWT accessToken vào biến {{accessToken}} cho toàn bộ Collection."
+          },
+          "response": []
+        },
+        {
+          "name": "Đăng nhập Quản lý (huy.ql / 123456) [Auto-save Token]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.accessToken) {",
+                  "        pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"huy.ql\",\n  \"matKhau\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Đăng nhập bằng tài khoản Quản lý (ND02) và tự động lưu JWT vào {{accessToken}}."
+          },
+          "response": []
+        },
+        {
+          "name": "Đăng nhập Nhân viên (phat.nv / 123456) [Auto-save Token]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.accessToken) {",
+                  "        pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"phat.nv\",\n  \"matKhau\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Đăng nhập bằng tài khoản Nhân viên (ND03) và tự động lưu JWT vào {{accessToken}}."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi đăng nhập sai mật khẩu (401)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"admin\",\n  \"matKhau\": \"sai_mat_khau\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Kiểm tra hệ thống trả về 401 Unauthorized theo định dạng ApiResponse khi sai tên đăng nhập hoặc mật khẩu."
+          },
+          "response": []
+        },
+        {
+          "name": "Xem thông tin tài khoản hiện tại (/api/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Lấy hồ sơ người dùng đang đăng nhập từ JWT Bearer Token."
+          },
+          "response": []
+        },
+        {
+          "name": "Đổi mật khẩu cá nhân (/api/auth/change-password)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matKhauCu\": \"123456\",\n  \"matKhauMoi\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/change-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "change-password"
+              ]
+            },
+            "description": "Người dùng đang đăng nhập tự đổi mật khẩu của chính mình (kiểm tra matKhauCu qua BCrypt)."
+          },
+          "response": []
+        }
+      ]
+    },
     {
       "name": "1. Nguyên vật liệu (NguyenVatLieu)",
       "description": "Phase 3 - Bước 2: CRUD danh mục nguyên vật liệu (/api/nguyen-vat-lieu)",
@@ -747,8 +1018,8 @@
       ]
     },
     {
-      "name": "5. Người dùng - Tra cứu nhân sự (NguoiDung)",
-      "description": "Phase 4 - Bước 1: API phụ trợ tra cứu nhân sự phục vụ giao lệnh sản xuất và xử lý chứng từ (/api/nguoi-dung)",
+      "name": "5. Người dùng - Quản trị & Tra cứu nhân sự (NguoiDung)",
+      "description": "Phase 4 & Phase 6: Tra cứu nhân sự (Admin, QuanLy) và CRUD quản trị tài khoản, phân quyền, đặt lại mật khẩu, xóa người dùng cho Admin (/api/nguoi-dung).",
       "item": [
         {
           "name": "Lấy danh sách tất cả người dùng",
@@ -846,6 +1117,181 @@
             "description": "Kiểm tra BusinessRuleException trả về 400 Bad Request khi lọc vai trò không hợp lệ."
           },
           "response": []
+        },
+        {
+          "name": "Tạo người dùng mới (Admin - POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"linh.nv\",\n  \"matKhau\": \"123456\",\n  \"hoTen\": \"Nguyễn Ngọc Linh\",\n  \"vaiTro\": \"NhanVien\",\n  \"sdt\": \"0909888777\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung"
+              ]
+            },
+            "description": "Chỉ Admin được phép tạo tài khoản mới; tự sinh mã ND04.. từ seq_nd và băm mật khẩu bằng BCrypt."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi trùng tên đăng nhập (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"admin\",\n  \"matKhau\": \"123456\",\n  \"hoTen\": \"Tài khoản trùng\",\n  \"vaiTro\": \"NhanVien\",\n  \"sdt\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung"
+              ]
+            },
+            "description": "Kiểm tra DuplicateResourceException (409 Conflict) trước khi gọi sequence seq_nd khi trùng tenDangNhap."
+          },
+          "response": []
+        },
+        {
+          "name": "Cập nhật thông tin & phân quyền (Admin - PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hoTen\": \"Nguyễn Ngọc Linh (Ca Tối)\",\n  \"vaiTro\": \"QuanLy\",\n  \"sdt\": \"0909888999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung/ND04",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung",
+                "ND04"
+              ]
+            },
+            "description": "Admin cập nhật họ tên, vai trò (Admin, QuanLy, NhanVien) và SĐT cho tài khoản ND04; chặn Admin tự hạ quyền chính mình."
+          },
+          "response": []
+        },
+        {
+          "name": "Đặt lại mật khẩu cho nhân sự (Admin - PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matKhauMoi\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung/ND04/dat-lai-mat-khau",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung",
+                "ND04",
+                "dat-lai-mat-khau"
+              ]
+            },
+            "description": "Admin đặt lại mật khẩu mới cho tài khoản ND04 (mã hóa BCrypt)."
+          },
+          "response": []
+        },
+        {
+          "name": "Xóa người dùng chưa có chứng từ (Admin - DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung/ND04",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung",
+                "ND04"
+              ]
+            },
+            "description": "Admin xóa người dùng ND04 khi chưa tham gia chứng từ nào."
+          },
+          "response": []
+        },
+        {
+          "name": "Test lỗi chặn xóa 2 lớp người dùng đang tham gia chứng từ (ND02 - 409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nguoi-dung/ND02",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nguoi-dung",
+                "ND02"
+              ]
+            },
+            "description": "Kiểm tra chặn xóa 2 lớp (409 Conflict) khi người dùng ND02 đã tham gia phiếu nhập kho hoặc lệnh sản xuất."
+          },
+          "response": []
         }
       ]
     },
@@ -904,7 +1350,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNCC\": \"NCC01\",\n  \"maNguoiLap\": \"ND02\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slNhap\": 2000.000,\n      \"donGiaNhap\": 330.00\n    },\n    {\n      \"maNVL\": \"NVL03\",\n      \"slNhap\": 3000.000,\n      \"donGiaNhap\": 100.00\n    }\n  ]\n}",
+              "raw": "{\n  \"maNCC\": \"NCC01\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slNhap\": 2000.000,\n      \"donGiaNhap\": 330.00\n    },\n    {\n      \"maNVL\": \"NVL03\",\n      \"slNhap\": 3000.000,\n      \"donGiaNhap\": 100.00\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -937,7 +1383,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNCC\": \"NCC01\",\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slNhap\": 500.000,\n      \"donGiaNhap\": 320.00\n    }\n  ]\n}",
+              "raw": "{\n  \"maNCC\": \"NCC01\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slNhap\": 500.000,\n      \"donGiaNhap\": 320.00\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -954,7 +1400,7 @@
                 "phieu-nhap-kho-nvl"
               ]
             },
-            "description": "Kiểm tra chặn vai trò NhanVien (ND03) không được lập phiếu nhập kho NVL (trả 403 Forbidden)."
+            "description": "Đăng nhập bằng phat.nv (NhanVien) rồi gọi API này để kiểm tra Spring Security chặn vai trò NhanVien với 403 Forbidden."
           },
           "response": []
         }
@@ -1048,7 +1494,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiLap\": \"ND02\",\n  \"maNguoiPhuTrach\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slCanSX\": 20\n    },\n    {\n      \"maTP\": \"TP02\",\n      \"slCanSX\": 15\n    }\n  ]\n}",
+              "raw": "{\n  \"maNguoiPhuTrach\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slCanSX\": 20\n    },\n    {\n      \"maTP\": \"TP02\",\n      \"slCanSX\": 15\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1081,7 +1527,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiLap\": \"ND02\",\n  \"maNguoiPhuTrach\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP03\",\n      \"slCanSX\": 10\n    }\n  ]\n}",
+              "raw": "{\n  \"maNguoiPhuTrach\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP03\",\n      \"slCanSX\": 10\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1114,7 +1560,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiThucHien\": \"ND03\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1149,7 +1595,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiThucHien\": \"ND03\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1184,7 +1630,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiHuy\": \"ND02\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1276,7 +1722,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maLSX\": \"LSX01\",\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slXuat\": 750.000\n    },\n    {\n      \"maNVL\": \"NVL02\",\n      \"slXuat\": 1750.000\n    },\n    {\n      \"maNVL\": \"NVL03\",\n      \"slXuat\": 2500.000\n    },\n    {\n      \"maNVL\": \"NVL04\",\n      \"slXuat\": 50.000\n    }\n  ]\n}",
+              "raw": "{\n  \"maLSX\": \"LSX01\",\n  \"chiTiet\": [\n    {\n      \"maNVL\": \"NVL01\",\n      \"slXuat\": 750.000\n    },\n    {\n      \"maNVL\": \"NVL02\",\n      \"slXuat\": 1750.000\n    },\n    {\n      \"maNVL\": \"NVL03\",\n      \"slXuat\": 2500.000\n    },\n    {\n      \"maNVL\": \"NVL04\",\n      \"slXuat\": 50.000\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1309,7 +1755,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiDuyet\": \"ND02\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1344,7 +1790,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiDuyet\": \"ND02\",\n  \"lyDoTuChoi\": \"Số lượng đề nghị vượt quá định mức BOM cho 50 ly\"\n}",
+              "raw": "{\n  \"lyDoTuChoi\": \"Số lượng đề nghị vượt quá định mức BOM cho 50 ly\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1379,7 +1825,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiDuyet\": \"ND02\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1466,7 +1912,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slXuat\": 50\n    }\n  ]\n}",
+              "raw": "{\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slXuat\": 50\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1499,7 +1945,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiDuyet\": \"ND02\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1534,7 +1980,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiDuyet\": \"ND02\",\n  \"lyDoTuChoi\": \"Khách dời giờ nhận đơn tiệc sang ca chiều\"\n}",
+              "raw": "{\n  \"lyDoTuChoi\": \"Khách dời giờ nhận đơn tiệc sang ca chiều\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1569,7 +2015,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"maNguoiLap\": \"ND03\",\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slXuat\": 9999\n    }\n  ]\n}",
+              "raw": "{\n  \"chiTiet\": [\n    {\n      \"maTP\": \"TP01\",\n      \"slXuat\": 9999\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"

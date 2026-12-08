@@ -12,6 +12,8 @@ import java.util.Optional;
 
 public interface PhieuDeNghiXuatTpRepository extends JpaRepository<PhieuDeNghiXuatTP, String> {
 
+    boolean existsByNguoiLapMaNDOrNguoiDuyetMaND(String maNguoiLap, String maNguoiDuyet);
+
     @Query("SELECT p FROM PhieuDeNghiXuatTP p " +
            "JOIN FETCH p.nguoiLap " +
            "LEFT JOIN FETCH p.nguoiDuyet " +

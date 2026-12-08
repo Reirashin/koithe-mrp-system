@@ -19,6 +19,7 @@ import com.koithe.mrp.exception.ResourceNotFoundException;
 import com.koithe.mrp.repository.CtPhieuDeNghiXuatTpRepository;
 import com.koithe.mrp.repository.PhieuDeNghiXuatTpRepository;
 import com.koithe.mrp.repository.ThanhPhamRepository;
+import com.koithe.mrp.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -42,6 +43,7 @@ public class PhieuDeNghiXuatTpService {
     private final CtPhieuDeNghiXuatTpRepository ctPhieuDeNghiRepo;
     private final ThanhPhamRepository thanhPhamRepo;
     private final NguoiDungService nguoiDungService;
+    private final SecurityUtils securityUtils;
 
     @Transactional(readOnly = true)
     public List<PhieuDeNghiXuatTpResponse> layDanhSach(String trangThai) {
@@ -90,7 +92,8 @@ public class PhieuDeNghiXuatTpService {
 
     @Transactional
     public PhieuDeNghiXuatTpResponse taoPhieu(TaoPhieuDeNghiXuatTpRequest request) {
-        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiLap());
+        String maNguoiLap = securityUtils.xacDinhMaNguoiThucHien(request.getMaNguoiLap(), "maNguoiLap");
+        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiLap);
         if (!VaiTroNguoiDung.NHAN_VIEN.equals(nguoiLap.getVaiTro())) {
             throw new BusinessRuleException(HttpStatus.FORBIDDEN,
                     "Chỉ tài khoản vai trò Nhân viên (NhanVien) mới được lập phiếu đề nghị xuất thành phẩm.");
@@ -165,7 +168,9 @@ public class PhieuDeNghiXuatTpService {
                             + phieu.getTrangThai() + "', không thể phê duyệt lại.");
         }
 
-        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiDuyet());
+        String maGuiTrongBody = request != null ? request.getMaNguoiDuyet() : null;
+        String maNguoiDuyet = securityUtils.xacDinhMaNguoiThucHien(maGuiTrongBody, "maNguoiDuyet");
+        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiDuyet);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiDuyet, "phê duyệt phiếu xuất kho thành phẩm");
 
         List<CtPhieuDeNghiXuatTp> chiTietPhieu = ctPhieuDeNghiRepo.layTheoDanhSachMaPhieu(List.of(phieu.getMaPdnTp()));
@@ -216,7 +221,8 @@ public class PhieuDeNghiXuatTpService {
                             + phieu.getTrangThai() + "', không thể từ chối.");
         }
 
-        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiDuyet());
+        String maNguoiDuyet = securityUtils.xacDinhMaNguoiThucHien(request.getMaNguoiDuyet(), "maNguoiDuyet");
+        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiDuyet);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiDuyet, "từ chối phiếu xuất kho thành phẩm");
 
         phieu.setTrangThai(TrangThaiPhieuDeNghi.TU_CHOI);

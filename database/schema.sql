@@ -28,6 +28,7 @@ DROP SEQUENCE IF EXISTS seq_pn;
 DROP SEQUENCE IF EXISTS seq_ncc;
 DROP SEQUENCE IF EXISTS seq_tp;
 DROP SEQUENCE IF EXISTS seq_nvl;
+DROP SEQUENCE IF EXISTS seq_nd;
 
 -- ============================================================================
 -- NHÓM 1: 4 BẢNG DANH MỤC GỐC (Khởi tạo đầu tiên)
@@ -42,6 +43,9 @@ CREATE TABLE NguoiDung (
     VaiTro       VARCHAR(20)  NOT NULL CHECK (VaiTro IN ('Admin', 'QuanLy', 'NhanVien')),
     SDT          VARCHAR(15)
 );
+
+-- Sequence sinh mã tự động cho Người dùng (ND01, ND02, ...)
+CREATE SEQUENCE IF NOT EXISTS seq_nd START WITH 1;
 
 -- 2. Bảng Thành Phẩm (Danh mục món nước thành phẩm)
 CREATE TABLE ThanhPham (

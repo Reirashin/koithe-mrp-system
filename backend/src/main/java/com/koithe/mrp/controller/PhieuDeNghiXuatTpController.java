@@ -64,7 +64,7 @@ public class PhieuDeNghiXuatTpController {
     public ResponseEntity<ApiResponse<PhieuDeNghiXuatTpResponse>> duyetPhieu(
             @Parameter(description = "Mã phiếu đề nghị xuất thành phẩm", example = "PDN_TP01")
             @PathVariable String maPdnTp,
-            @Valid @RequestBody DuyetPhieuRequest request) {
+            @Valid @RequestBody(required = false) DuyetPhieuRequest request) {
         PhieuDeNghiXuatTpResponse response = phieuDeNghiXuatTpService.duyetPhieu(maPdnTp, request);
         return ResponseEntity.ok(ApiResponse.thanhCong(response, "Phê duyệt xuất kho thành phẩm thành công"));
     }

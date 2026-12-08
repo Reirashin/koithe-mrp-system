@@ -16,6 +16,7 @@ import com.koithe.mrp.repository.CtPhieuNhapKhoNvlRepository;
 import com.koithe.mrp.repository.NguyenVatLieuRepository;
 import com.koithe.mrp.repository.NhaCungCapRepository;
 import com.koithe.mrp.repository.PhieuNhapKhoNvlRepository;
+import com.koithe.mrp.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +41,7 @@ public class PhieuNhapKhoNvlService {
     private final NhaCungCapRepository nhaCungCapRepo;
     private final NguyenVatLieuRepository nguyenVatLieuRepo;
     private final NguoiDungService nguoiDungService;
+    private final SecurityUtils securityUtils;
 
     @Transactional(readOnly = true)
     public List<PhieuNhapKhoNvlResponse> layDanhSach() {
@@ -87,7 +89,8 @@ public class PhieuNhapKhoNvlService {
         NhaCungCap nhaCungCap = nhaCungCapRepo.findById(maNCC)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy nhà cung cấp với mã: " + maNCC));
 
-        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiLap());
+        String maNguoiLap = securityUtils.xacDinhMaNguoiThucHien(request.getMaNguoiLap(), "maNguoiLap");
+        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiLap);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiLap, "lập phiếu nhập kho NVL");
 
         // Chặn trùng mã NVL ngay trong cùng phiếu nhập

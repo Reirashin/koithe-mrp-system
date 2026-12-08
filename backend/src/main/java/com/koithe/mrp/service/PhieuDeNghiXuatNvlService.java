@@ -21,6 +21,7 @@ import com.koithe.mrp.repository.CtPhieuDeNghiXuatNvlRepository;
 import com.koithe.mrp.repository.LenhSanXuatRepository;
 import com.koithe.mrp.repository.NguyenVatLieuRepository;
 import com.koithe.mrp.repository.PhieuDeNghiXuatNvlRepository;
+import com.koithe.mrp.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -46,6 +47,7 @@ public class PhieuDeNghiXuatNvlService {
     private final LenhSanXuatRepository lenhSanXuatRepo;
     private final NguyenVatLieuRepository nguyenVatLieuRepo;
     private final NguoiDungService nguoiDungService;
+    private final SecurityUtils securityUtils;
 
     @Transactional(readOnly = true)
     public List<PhieuDeNghiXuatNvlResponse> layDanhSach(String trangThai, String maLSX) {
@@ -107,7 +109,8 @@ public class PhieuDeNghiXuatNvlService {
                             + "', chỉ được lập đề nghị xuất NVL khi lệnh đang ở trạng thái ChoTiepNhan.");
         }
 
-        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiLap());
+        String maNguoiLap = securityUtils.xacDinhMaNguoiThucHien(request.getMaNguoiLap(), "maNguoiLap");
+        NguoiDung nguoiLap = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiLap);
         if (!lenhSanXuat.getNguoiPhuTrach().getMaND().equals(nguoiLap.getMaND())) {
             throw new BusinessRuleException(HttpStatus.FORBIDDEN,
                     "Chỉ nhân viên phụ trách '" + lenhSanXuat.getNguoiPhuTrach().getHoTen()
@@ -179,7 +182,9 @@ public class PhieuDeNghiXuatNvlService {
                             + phieu.getTrangThai() + "', không thể phê duyệt lại.");
         }
 
-        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiDuyet());
+        String maGuiTrongBody = request != null ? request.getMaNguoiDuyet() : null;
+        String maNguoiDuyet = securityUtils.xacDinhMaNguoiThucHien(maGuiTrongBody, "maNguoiDuyet");
+        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiDuyet);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiDuyet, "phê duyệt phiếu xuất kho NVL");
 
         String maLSX = phieu.getLenhSanXuat().getMaLSX();
@@ -244,7 +249,8 @@ public class PhieuDeNghiXuatNvlService {
                             + phieu.getTrangThai() + "', không thể từ chối.");
         }
 
-        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(request.getMaNguoiDuyet());
+        String maNguoiDuyet = securityUtils.xacDinhMaNguoiThucHien(request.getMaNguoiDuyet(), "maNguoiDuyet");
+        NguoiDung nguoiDuyet = nguoiDungService.timNguoiDungHoacBaoLoi(maNguoiDuyet);
         nguoiDungService.kiemTraQuyenQuanLy(nguoiDuyet, "từ chối phiếu xuất kho NVL");
 
         phieu.setTrangThai(TrangThaiPhieuDeNghi.TU_CHOI);

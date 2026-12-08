@@ -66,7 +66,7 @@ public class PhieuDeNghiXuatNvlController {
     public ResponseEntity<ApiResponse<PhieuDeNghiXuatNvlResponse>> duyetPhieu(
             @Parameter(description = "Mã phiếu đề nghị xuất NVL", example = "PDN_NVL01")
             @PathVariable String maPdnNvl,
-            @Valid @RequestBody DuyetPhieuRequest request) {
+            @Valid @RequestBody(required = false) DuyetPhieuRequest request) {
         PhieuDeNghiXuatNvlResponse response = phieuDeNghiXuatNvlService.duyetPhieu(maPdnNvl, request);
         return ResponseEntity.ok(ApiResponse.thanhCong(response, "Phê duyệt xuất kho NVL thành công"));
     }

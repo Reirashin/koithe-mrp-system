@@ -14,6 +14,8 @@ public interface PhieuDeNghiXuatNvlRepository extends JpaRepository<PhieuDeNghiX
 
     boolean existsByLenhSanXuatMaLSXAndTrangThai(String maLSX, String trangThai);
 
+    boolean existsByNguoiLapMaNDOrNguoiDuyetMaND(String maNguoiLap, String maNguoiDuyet);
+
     @Query("SELECT p FROM PhieuDeNghiXuatNVL p " +
            "JOIN FETCH p.lenhSanXuat " +
            "JOIN FETCH p.nguoiLap " +

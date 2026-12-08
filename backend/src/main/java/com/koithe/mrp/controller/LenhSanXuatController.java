@@ -76,7 +76,7 @@ public class LenhSanXuatController {
     public ResponseEntity<ApiResponse<LenhSanXuatResponse>> batDauSanXuat(
             @Parameter(description = "Mã lệnh sản xuất", example = "LSX01")
             @PathVariable String maLSX,
-            @Valid @RequestBody XacNhanNhanVienLenhRequest request) {
+            @Valid @RequestBody(required = false) XacNhanNhanVienLenhRequest request) {
         LenhSanXuatResponse response = lenhSanXuatService.batDauSanXuat(maLSX, request);
         return ResponseEntity.ok(ApiResponse.thanhCong(response, "Đã tiếp nhận và chuyển lệnh sang trạng thái đang sản xuất"));
     }
@@ -86,7 +86,7 @@ public class LenhSanXuatController {
     public ResponseEntity<ApiResponse<LenhSanXuatResponse>> hoanThanhSanXuat(
             @Parameter(description = "Mã lệnh sản xuất", example = "LSX01")
             @PathVariable String maLSX,
-            @Valid @RequestBody XacNhanNhanVienLenhRequest request) {
+            @Valid @RequestBody(required = false) XacNhanNhanVienLenhRequest request) {
         LenhSanXuatResponse response = lenhSanXuatService.hoanThanhSanXuat(maLSX, request);
         return ResponseEntity.ok(ApiResponse.thanhCong(response, "Xác nhận hoàn thành sản xuất và cộng tồn kho thành phẩm thành công"));
     }
@@ -96,7 +96,7 @@ public class LenhSanXuatController {
     public ResponseEntity<ApiResponse<LenhSanXuatResponse>> huyLenh(
             @Parameter(description = "Mã lệnh sản xuất", example = "LSX02")
             @PathVariable String maLSX,
-            @Valid @RequestBody HuyLenhSanXuatRequest request) {
+            @Valid @RequestBody(required = false) HuyLenhSanXuatRequest request) {
         LenhSanXuatResponse response = lenhSanXuatService.huyLenh(maLSX, request);
         return ResponseEntity.ok(ApiResponse.thanhCong(response, "Đã hủy lệnh sản xuất thành công"));
     }

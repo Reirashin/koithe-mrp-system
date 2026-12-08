@@ -24,9 +24,8 @@ public class TaoPhieuDeNghiXuatNvlRequest {
     @Schema(description = "Mã lệnh sản xuất liên quan", example = "LSX01")
     private String maLSX;
 
-    @NotBlank(message = "Mã người lập phiếu không được để trống")
     @Size(max = 20, message = "Mã người lập phiếu không được vượt quá 20 ký tự")
-    @Schema(description = "Mã nhân viên phụ trách lập đề nghị", example = "ND03")
+    @Schema(description = "Mã nhân viên phụ trách lập đề nghị (tự động lấy từ JWT khi bật bảo mật)", example = "ND03")
     private String maNguoiLap;
 
     @NotEmpty(message = "Danh sách nguyên vật liệu đề nghị xuất không được để trống")

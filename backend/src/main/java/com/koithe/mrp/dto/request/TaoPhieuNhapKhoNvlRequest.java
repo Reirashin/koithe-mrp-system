@@ -24,9 +24,8 @@ public class TaoPhieuNhapKhoNvlRequest {
     @Schema(description = "Mã nhà cung cấp", example = "NCC01")
     private String maNCC;
 
-    @NotBlank(message = "Mã người lập phiếu không được để trống")
     @Size(max = 20, message = "Mã người lập không được vượt quá 20 ký tự")
-    @Schema(description = "Mã người lập phiếu (vai trò QuanLy hoặc Admin)", example = "ND02")
+    @Schema(description = "Mã người lập phiếu (tự động lấy từ JWT khi bật bảo mật; bắt buộc khi tắt bảo mật)", example = "ND02")
     private String maNguoiLap;
 
     @NotEmpty(message = "Danh sách nguyên vật liệu nhập kho không được để trống")

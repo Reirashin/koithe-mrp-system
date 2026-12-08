@@ -15,9 +15,8 @@ import lombok.NoArgsConstructor;
 @Schema(description = "Dữ liệu quản lý từ chối phiếu đề nghị xuất kho")
 public class TuChoiPhieuRequest {
 
-    @NotBlank(message = "Mã người duyệt không được để trống")
     @Size(max = 20, message = "Mã người duyệt không được vượt quá 20 ký tự")
-    @Schema(description = "Mã quản lý từ chối phiếu (vai trò QuanLy hoặc Admin)", example = "ND02")
+    @Schema(description = "Mã quản lý từ chối phiếu (tự động lấy từ JWT khi bật bảo mật)", example = "ND02")
     private String maNguoiDuyet;
 
     @NotBlank(message = "Lý do từ chối không được để trống")

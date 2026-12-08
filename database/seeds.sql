@@ -14,9 +14,11 @@ RESTART IDENTITY CASCADE;
 
 -- 1. Nạp danh sách Người dùng (Mật khẩu mẫu cho tất cả tài khoản bên dưới là: 123456)
 INSERT INTO NguoiDung (MaND, TenDangNhap, MatKhauHash, HoTen, VaiTro, SDT) VALUES
-('ND01', 'admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Quản Trị Hệ Thống', 'Admin', '0901000001'),
-('ND02', 'huy.ql', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trần Quốc Huy', 'QuanLy', '0901000002'),
-('ND03', 'phat.nv', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Vũ Tấn Phát', 'NhanVien', '0901000003');
+('ND01', 'admin', '$2a$10$jX5qJWYBTaYjZN2rxVqetuCISMoIirsUSh5yqjr1JY5pv4zERku/6', 'Quản Trị Hệ Thống', 'Admin', '0901000001'),
+('ND02', 'huy.ql', '$2a$10$jX5qJWYBTaYjZN2rxVqetuCISMoIirsUSh5yqjr1JY5pv4zERku/6', 'Trần Quốc Huy', 'QuanLy', '0901000002'),
+('ND03', 'phat.nv', '$2a$10$jX5qJWYBTaYjZN2rxVqetuCISMoIirsUSh5yqjr1JY5pv4zERku/6', 'Vũ Tấn Phát', 'NhanVien', '0901000003');
+
+SELECT setval('seq_nd', 3);
 
 -- 2. Nạp danh mục Thành phẩm
 INSERT INTO ThanhPham (MaTP, TenTP, DVT, SLTon, GiaBan) VALUES

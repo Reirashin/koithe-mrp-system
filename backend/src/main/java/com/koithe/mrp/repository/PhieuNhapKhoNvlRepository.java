@@ -12,6 +12,8 @@ public interface PhieuNhapKhoNvlRepository extends JpaRepository<PhieuNhapKhoNVL
 
     boolean existsByNhaCungCapMaNCC(String maNCC);
 
+    boolean existsByNguoiLapMaND(String maND);
+
     @Query("SELECT p FROM PhieuNhapKhoNVL p " +
            "JOIN FETCH p.nhaCungCap " +
            "JOIN FETCH p.nguoiLap " +

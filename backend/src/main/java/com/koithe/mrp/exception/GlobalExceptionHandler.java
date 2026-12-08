@@ -7,6 +7,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -132,7 +135,23 @@ public class GlobalExceptionHandler {
                 null);
     }
 
-    // 14. Các lỗi hệ thống chưa xác định khác (500 Internal Server Error)
+    // 14. Lỗi xác thực thất bại / chưa đăng nhập / token hết hạn (401 Unauthorized)
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiResponse<Object>> handleAuthenticationException(AuthenticationException ex) {
+        String message = (ex instanceof BadCredentialsException)
+                ? "Tên đăng nhập hoặc mật khẩu không chính xác."
+                : "Bạn chưa đăng nhập hoặc token xác thực không hợp lệ / đã hết hạn.";
+        return buildError(HttpStatus.UNAUTHORIZED, message, null);
+    }
+
+    // 15. Lỗi không đủ quyền truy cập theo vai trò (403 Forbidden)
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<Object>> handleAccessDenied(AccessDeniedException ex) {
+        return buildError(HttpStatus.FORBIDDEN,
+                "Bạn không có quyền thực hiện chức năng này.", null);
+    }
+
+    // 16. Các lỗi hệ thống chưa xác định khác (500 Internal Server Error)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleGeneralException(Exception ex) {
         log.error("Lỗi hệ thống không xác định: ", ex);

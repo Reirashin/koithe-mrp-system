@@ -12,6 +12,8 @@ import java.util.Optional;
 
 public interface LenhSanXuatRepository extends JpaRepository<LenhSanXuat, String> {
 
+    boolean existsByNguoiLapMaNDOrNguoiPhuTrachMaND(String maNguoiLap, String maNguoiPhuTrach);
+
     @Query("SELECT l FROM LenhSanXuat l " +
            "JOIN FETCH l.nguoiLap " +
            "JOIN FETCH l.nguoiPhuTrach " +
